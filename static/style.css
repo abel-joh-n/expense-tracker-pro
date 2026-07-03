@@ -1,0 +1,1062 @@
+/* =========================================================
+   IMPORT FONT
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:linear-gradient(135deg,#5B86E5,#36D1DC);
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    transition:.35s;
+
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar{
+
+    position:fixed;
+
+    left:0;
+
+    top:0;
+
+    width:260px;
+
+    height:100vh;
+
+    background:#111827;
+
+    display:flex;
+
+    flex-direction:column;
+
+    padding:20px;
+
+    transition:.35s;
+
+    z-index:1000;
+
+    box-shadow:5px 0 25px rgba(0,0,0,.25);
+
+}
+
+.sidebar.collapsed{
+
+    width:90px;
+
+}
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:10px;
+
+    padding-bottom:20px;
+
+    margin-bottom:20px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.logo-text{
+
+    color:white;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+}
+
+.sidebar.collapsed .logo-text{
+
+    display:none;
+
+}
+
+/* =========================================================
+   TOGGLE BUTTON
+========================================================= */
+
+.toggle-btn{
+
+    width:40px;
+
+    height:40px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.toggle-btn:hover{
+
+    background:#4F46E5;
+
+}
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.sidebar nav{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.sidebar a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    color:#D1D5DB;
+
+    text-decoration:none;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    transition:.25s;
+
+}
+
+.sidebar a:hover{
+
+    background:#4F46E5;
+
+    color:white;
+
+    transform:translateX(5px);
+
+}
+
+.sidebar a.active{
+
+    background:#4F46E5;
+
+    color:white;
+
+}
+
+.sidebar i{
+
+    width:22px;
+
+    text-align:center;
+
+}
+
+.sidebar.collapsed span{
+
+    display:none;
+
+}
+
+.sidebar.collapsed a{
+
+    justify-content:center;
+
+}
+
+/* =========================================================
+   THEME BUTTON
+========================================================= */
+
+.theme-btn{
+
+    margin-top:auto;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:12px;
+
+    background:#4F46E5;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.theme-btn:hover{
+
+    background:#4338CA;
+
+}
+
+.sidebar.collapsed .theme-btn span{
+
+    display:none;
+
+}
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main{
+
+    margin-left:260px;
+
+    width:calc(100% - 260px);
+
+    min-height:100vh;
+
+    padding:40px;
+
+    transition:.35s;
+
+}
+
+.main.expanded{
+
+    margin-left:90px;
+
+    width:calc(100% - 90px);
+
+}
+
+/* =========================================================
+   PAGE TITLE
+========================================================= */
+
+.main h1{
+
+    color:white;
+
+    font-size:3rem;
+
+    font-weight:700;
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+    text-shadow:0 10px 20px rgba(0,0,0,.25);
+
+}
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.card{
+
+    border:none;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.95);
+
+    backdrop-filter:blur(15px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+
+    transition:.3s;
+
+    overflow:hidden;
+
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 25px 45px rgba(0,0,0,.20);
+
+}
+
+.card-header{
+
+    background:#4F46E5;
+
+    color:white;
+
+    font-weight:600;
+
+    border:none;
+
+    padding:16px 20px;
+
+}
+
+/* =========================================================
+   DASHBOARD CARDS
+========================================================= */
+
+.dashboard-card{
+
+    text-align:center;
+
+}
+
+.dashboard-card .card-body{
+
+    padding:30px;
+
+}
+
+.dashboard-card h6{
+
+    color:#6B7280;
+
+    font-weight:500;
+
+    margin-bottom:15px;
+
+}
+
+.dashboard-card h2{
+
+    font-size:2rem;
+
+    font-weight:700;
+
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.btn{
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    transition:.25s;
+
+    border:none;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+
+}
+
+.btn-success{
+
+    background:#22C55E;
+
+}
+
+.btn-primary{
+
+    background:#4F46E5;
+
+}
+
+.btn-warning{
+
+    background:#F59E0B;
+
+    color:white;
+
+}
+
+.btn-danger{
+
+    background:#EF4444;
+
+}
+
+.btn-secondary{
+
+    background:#6B7280;
+
+}
+
+.btn-dark{
+
+    background:#111827;
+
+}
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+.form-control,
+.form-select{
+
+    border-radius:12px;
+
+    border:1px solid #E5E7EB;
+
+    padding:12px;
+
+    transition:.25s;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    border-color:#4F46E5;
+
+    box-shadow:0 0 15px rgba(79,70,229,.25);
+
+}
+
+/* =========================================================
+   INPUT GROUP
+========================================================= */
+
+.input-group .btn{
+
+    border-radius:0 12px 12px 0;
+
+}
+
+/* =========================================================
+   BUDGET CARD
+========================================================= */
+
+#budget h5{
+
+    font-weight:600;
+
+    margin-bottom:15px;
+
+}
+
+.progress{
+
+    height:28px;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    background:#E5E7EB;
+
+}
+
+.progress-bar{
+
+    font-weight:600;
+
+    font-size:14px;
+
+}
+
+/* =========================================================
+   ALERTS
+========================================================= */
+
+.alert{
+
+    border:none;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+}
+
+/* =========================================================
+   EXPORT BUTTONS
+========================================================= */
+
+.export-buttons{
+
+    display:flex;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+}
+
+.export-buttons .btn{
+
+    flex:1;
+
+    min-width:140px;
+
+}
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table{
+
+    margin-bottom:0;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+}
+
+.table thead{
+
+    background:#4F46E5;
+
+    color:white;
+
+}
+
+.table thead th{
+
+    padding:16px;
+
+    border:none;
+
+}
+
+.table tbody td{
+
+    padding:16px;
+
+    vertical-align:middle;
+
+}
+
+.table-hover tbody tr{
+
+    transition:.25s;
+
+}
+
+.table-hover tbody tr:hover{
+
+    background:#EEF2FF;
+
+}
+
+/* =========================================================
+   BADGES
+========================================================= */
+
+.badge{
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+/* =========================================================
+   CHARTS
+========================================================= */
+
+#charts .card{
+
+    height:100%;
+
+}
+
+canvas{
+
+    width:100% !important;
+
+    max-height:340px;
+
+}
+
+/* =========================================================
+   SEARCH CARD
+========================================================= */
+
+#search .btn{
+
+    width:100%;
+
+}
+
+/* =========================================================
+   EXPORT CARD
+========================================================= */
+
+.export-buttons{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+}
+
+.export-buttons .btn{
+
+    flex:1;
+
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#E5E7EB;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#4F46E5;
+
+    border-radius:10px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#3730A3;
+
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.card{
+
+    animation:fadeUp .45s ease;
+
+}
+
+/* =========================================================
+   HOVER EFFECTS
+========================================================= */
+
+.dashboard-card{
+
+    transition:.3s;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.btn{
+
+    transition:.25s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+/* =========================================================
+   SHADOWS
+========================================================= */
+
+.btn{
+
+    box-shadow:0 6px 15px rgba(0,0,0,.12);
+
+}
+
+.card{
+
+    box-shadow:0 12px 30px rgba(0,0,0,.12);
+
+}
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+body.dark{
+
+    background:linear-gradient(135deg,#0F172A,#1E293B);
+
+    color:white;
+
+}
+
+body.dark .card{
+
+    background:#1E293B;
+
+    color:white;
+
+}
+
+body.dark .card-header{
+
+    background:#111827;
+
+    color:white;
+
+}
+
+body.dark .dashboard-card h6{
+
+    color:#CBD5E1;
+
+}
+
+body.dark .table{
+
+    color:white;
+
+}
+
+body.dark .table thead{
+
+    background:#111827;
+
+}
+
+body.dark .table-hover tbody tr:hover{
+
+    background:#334155;
+
+}
+
+body.dark .badge{
+
+    background:#4F46E5 !important;
+
+}
+
+body.dark .form-control,
+body.dark .form-select{
+
+    background:#334155;
+
+    color:white;
+
+    border:1px solid #475569;
+
+}
+
+body.dark .form-control::placeholder{
+
+    color:#CBD5E1;
+
+}
+
+body.dark .form-control:focus,
+body.dark .form-select:focus{
+
+    background:#334155;
+
+    color:white;
+
+    border-color:#6366F1;
+
+}
+
+body.dark .progress{
+
+    background:#475569;
+
+}
+
+body.dark .alert-success{
+
+    background:#14532D;
+
+    color:white;
+
+}
+
+body.dark .alert-warning{
+
+    background:#854D0E;
+
+    color:white;
+
+}
+
+body.dark .alert-danger{
+
+    background:#7F1D1D;
+
+    color:white;
+
+}
+
+body.dark .btn-secondary{
+
+    background:#475569;
+
+}
+
+body.dark .btn-dark{
+
+    background:#111827;
+
+}
+
+/* =========================================================
+   COLLAPSED SIDEBAR
+========================================================= */
+
+.sidebar.collapsed{
+
+    width:85px;
+
+}
+
+.sidebar.collapsed .logo{
+
+    justify-content:center;
+
+}
+
+.sidebar.collapsed .toggle-btn{
+
+    margin:auto;
+
+}
+
+.sidebar.collapsed .logo-text{
+
+    display:none;
+
+}
+
+.sidebar.collapsed span{
+
+    display:none;
+
+}
+
+.sidebar.collapsed a{
+
+    justify-content:center;
+
+    padding:14px 0;
+
+}
+
+.sidebar.collapsed i{
+
+    margin:0;
+
+    font-size:20px;
+
+}
+
+.sidebar.collapsed .theme-btn{
+
+    padding:12px;
+
+}
+
+.sidebar.collapsed .theme-btn span{
+
+    display:none;
+
+}
+
+.sidebar.collapsed .theme-btn{
+
+    font-size:18px;
+
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width:992px){
+
+    .sidebar{
+
+        left:-260px;
+
+        width:260px;
+
+    }
+
+    .sidebar.show{
+
+        left:0;
+
+    }
+
+    .main{
+
+        margin-left:0;
+
+        width:100%;
+
+        padding:20px;
+
+    }
+
+    .main.expanded{
+
+        margin-left:0;
+
+        width:100%;
+
+    }
+
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width:768px){
+
+    .main h1{
+
+        font-size:2rem;
+
+    }
+
+    .dashboard-card{
+
+        margin-bottom:15px;
+
+    }
+
+    .export-buttons{
+
+        display:grid;
+
+        grid-template-columns:1fr;
+
+    }
+
+    .btn{
+
+        width:100%;
+
+        margin-bottom:10px;
+
+    }
+
+    .table{
+
+        font-size:14px;
+
+    }
+
+}
+
+/* =========================================================
+   ACTIVE MENU
+========================================================= */
+
+.sidebar a.active{
+
+    background:#4F46E5;
+
+    color:white;
+
+    font-weight:600;
+
+}
+
+/* =========================================================
+   FOOTER SPACING
+========================================================= */
+
+.container-fluid{
+
+    padding-bottom:60px;
+
+}

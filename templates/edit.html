@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Expense</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning text-dark">
+
+            <h2 class="text-center">
+                ✏ Edit Expense
+            </h2>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Date
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        value="{{ expense['date'] }}"
+                        readonly>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Item Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="item"
+                        class="form-control"
+                        value="{{ expense['item'] }}"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        name="amount"
+                        class="form-control"
+                        value="{{ expense['amount'] }}"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Category
+                    </label>
+
+                    <select
+                        name="category"
+                        class="form-select"
+                        required>
+
+                        <option value="Food"
+                        {% if expense['category']=="Food" %}selected{% endif %}>
+                        🍔 Food
+                        </option>
+
+                        <option value="Travel"
+                        {% if expense['category']=="Travel" %}selected{% endif %}>
+                        🚗 Travel
+                        </option>
+
+                        <option value="Shopping"
+                        {% if expense['category']=="Shopping" %}selected{% endif %}>
+                        🛍 Shopping
+                        </option>
+
+                        <option value="Entertainment"
+                        {% if expense['category']=="Entertainment" %}selected{% endif %}>
+                        🎮 Entertainment
+                        </option>
+
+                        <option value="Bills"
+                        {% if expense['category']=="Bills" %}selected{% endif %}>
+                        💡 Bills
+                        </option>
+
+                        <option value="Education"
+                        {% if expense['category']=="Education" %}selected{% endif %}>
+                        📚 Education
+                        </option>
+
+                        <option value="Health"
+                        {% if expense['category']=="Health" %}selected{% endif %}>
+                        🏥 Health
+                        </option>
+
+                        <option value="Salary"
+                        {% if expense['category']=="Salary" %}selected{% endif %}>
+                        💰 Salary
+                        </option>
+
+                        <option value="Investment"
+                        {% if expense['category']=="Investment" %}selected{% endif %}>
+                        📈 Investment
+                        </option>
+
+                        <option value="Other"
+                        {% if expense['category']=="Other" %}selected{% endif %}>
+                        📦 Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="d-grid gap-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-success">
+
+                        💾 Save Changes
+
+                    </button>
+
+                    <a
+                        href="/"
+                        class="btn btn-secondary">
+
+                        ← Back
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
